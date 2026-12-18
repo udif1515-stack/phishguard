@@ -1,0 +1,14 @@
+# Replace the example Region and zones with two available zones in your selected Region.
+aws_region         = "us-east-1"
+availability_zones = ["us-east-1a", "us-east-1b"]
+
+# Documentation address only. Replace it with your trusted demo source IP, preferably a /32.
+trusted_demo_cidrs = ["192.0.2.10/32"]
+
+# Check availability and pricing before deployment.
+instance_type         = "t3.micro"
+db_instance_class     = "db.t4g.micro"
+db_credential_version = 1
+
+# Use the published linux/amd64 digest from phishguard-demo. Supply db_password separately.
+image_digest = "sha256:0000000000000000000000000000000000000000000000000000000000000000"

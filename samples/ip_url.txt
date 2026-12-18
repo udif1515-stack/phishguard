@@ -1,0 +1,4 @@
+From: Lab <lab@example.net>
+Subject: Network exercise
+
+The documentation hosts are http://192.0.2.11/demo and https://[2001:db8::1]/demo.

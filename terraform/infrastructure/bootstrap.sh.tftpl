@@ -1,0 +1,96 @@
+#!/bin/bash
+# Cloud-init runs this script as root. Credential revision ${credential_version}.
+set +x
+set -Eeuo pipefail
+umask 077
+stage='initialization'
+workdir=$(mktemp -d /run/phishguard.XXXXXX)
+cleanup() {
+    result=$?
+    unset DATABASE_URL
+    rm -f -- "$workdir/config.json" "$workdir/rds.pem" || true
+    rmdir -- "$workdir" || true
+    if (( result != 0 )); then
+        echo "PhishGuard bootstrap failed during $stage" >&2
+    fi
+}
+trap cleanup EXIT
+
+retry() {
+    local delay
+    for delay in 2 4 8 16 30; do
+        if "$@"; then return 0; fi
+        sleep "$delay"
+    done
+    "$@"
+}
+
+export AWS_DEFAULT_REGION='${region}'
+export AWS_PAGER=''
+export DOCKER_CONFIG="$workdir"
+repository='${repository_url}'
+registry=$(cut -d/ -f1 <<< "$repository")
+image="$repository@${image_digest}"
+
+stage='Systems Manager agent startup'
+systemctl enable --now amazon-ssm-agent
+stage='Docker installation'
+retry dnf -y install docker
+systemctl enable --now docker
+retry docker info >/dev/null
+
+stage='RDS trust bundle installation'
+install -d -m 0755 /etc/phishguard
+curl --fail --silent --show-error --retry 5 --connect-timeout 10 --max-time 45 \
+    https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -o "$workdir/rds.pem"
+grep -q 'BEGIN CERTIFICATE' "$workdir/rds.pem"
+install -m 0644 "$workdir/rds.pem" /etc/phishguard/rds.pem
+
+stage='ECR authentication'
+login() {
+    aws ecr get-login-password | docker login --username AWS --password-stdin "$registry" >/dev/null
+}
+retry login
+stage='image download'
+retry docker pull "$image"
+docker logout "$registry" >/dev/null
+
+stage='database configuration retrieval'
+read_config() {
+    DATABASE_URL=$(aws ssm get-parameter --name '${parameter_name}' --with-decryption \
+        --query Parameter.Value --output text 2>/dev/null) || return 1
+    [[ "$DATABASE_URL" == postgresql+psycopg://*'?sslmode=verify-full&sslrootcert=/etc/phishguard/rds.pem' ]]
+}
+retry read_config
+
+stage='CloudWatch stream identification'
+read_instance_id() {
+    local token
+    token=$(curl --fail --silent --show-error --noproxy '*' --max-time 5 \
+        -X PUT -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' \
+        http://169.254.169.254/latest/api/token) || return 1
+    instance_id=$(curl --fail --silent --show-error --noproxy '*' --max-time 5 \
+        -H "X-aws-ec2-metadata-token: $token" \
+        http://169.254.169.254/latest/meta-data/instance-id) || return 1
+    [[ "$instance_id" =~ ^i-[0-9a-f]+$ ]]
+}
+retry read_instance_id
+
+# Replace only this application's container after all prerequisites are ready.
+stage='container startup'
+if docker container inspect phishguard >/dev/null 2>&1; then
+    docker rm -f phishguard >/dev/null
+fi
+export DATABASE_URL
+docker run --detach --name phishguard --restart unless-stopped --pull never \
+    --publish 8000:8000 --env APP_ENV=production --env DATABASE_URL \
+    --mount type=bind,src=/etc/phishguard/rds.pem,dst=/etc/phishguard/rds.pem,readonly \
+    --log-driver awslogs --log-opt awslogs-region='${region}' \
+    --log-opt awslogs-group='${log_group}' --log-opt awslogs-create-group=false \
+    --log-opt awslogs-stream="$instance_id" --log-opt mode=non-blocking \
+    --log-opt max-buffer-size=1m "$image" >/dev/null
+unset DATABASE_URL
+
+stage='local health check'
+retry curl --fail --silent --max-time 4 http://127.0.0.1:8000/health >/dev/null
+echo 'PhishGuard web process is healthy. Database schema initialization is a separate operator task.'

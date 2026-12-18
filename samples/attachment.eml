@@ -1,0 +1,15 @@
+From: Test Bench <bench@example.net>
+Subject: Attachment metadata exercise
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="sample-boundary"
+
+--sample-boundary
+Content-Type: text/plain; charset=utf-8
+
+The attachment contains only a plain text placeholder.
+--sample-boundary
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="demo.pdf.exe"
+
+Harmless text for a filename test.
+--sample-boundary--

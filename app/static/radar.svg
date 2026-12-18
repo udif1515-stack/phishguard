@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <radialGradient id="face">
+      <stop stop-color="#1a4789" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#102843" stop-opacity=".7"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="75%" y1="50%" x2="20%" y2="10%">
+      <stop stop-color="#399aff" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#2073ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#3097ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#1476ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="point">
+      <circle r="13" fill="url(#halo)"/>
+      <circle r="3.3" fill="#67c7ff"/>
+    </g>
+  </defs>
+  <g stroke="#3278cb" stroke-opacity=".52">
+    <circle cx="100" cy="100" r="93" stroke-dasharray="1 6.304" stroke-width="3"/>
+    <circle cx="100" cy="100" r="83" fill="url(#face)"/>
+    <circle cx="100" cy="100" r="60"/>
+    <circle cx="100" cy="100" r="36"/>
+    <path d="M100 9v182M9 100h182"/>
+    <path d="m41 41 118 118M41 159 159 41" stroke-opacity=".26"/>
+  </g>
+  <path d="M100 100 78.5 19.8A83 83 0 0 1 167.96 52.39Z" fill="url(#beam)"/>
+  <path d="m100 100 67.96-47.61" stroke="#52baff" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#348fff">
+    <circle cx="100" cy="100" r="12" fill-opacity=".2"/>
+    <circle cx="100" cy="100" r="5" stroke="#86d3ff"/>
+  </g>
+  <use href="#point" x="132" y="63"/>
+  <use href="#point" x="50" y="82" opacity=".74"/>
+  <use href="#point" x="74" y="139" opacity=".9"/>
+  <use href="#point" x="146" y="126" opacity=".56"/>
+</svg>

@@ -1,0 +1,4 @@
+From: Library Desk <desk@library.acme.example>
+Subject: Reading group notes
+
+The next discussion is on Thursday. The notes are at https://library.acme.example/notes.

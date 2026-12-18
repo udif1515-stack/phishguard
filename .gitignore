@@ -1,0 +1,64 @@
+# Python, virtual environments and tests
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+*.env
+!.env.example
+.aws/
+credentials
+credentials.*
+*credentials.json
+secrets/
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases and SQLite sidecar files
+instance/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Terraform working files, state and local variable values
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+*.tfplan.*
+*.plan
+*.plan.json
+tfplan
+tfplan.*
+terraform/registry/plans/
+terraform/infrastructure/plans/
+*.tfbackend
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+terraform.tfstate.d/
+crash.log
+crash.*.log
+
+# Track provider selections and safe input examples for each root.
+!.terraform.lock.hcl
+!terraform.tfvars.example

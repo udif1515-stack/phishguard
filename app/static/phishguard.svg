@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>PhishGuard</title>
+  <path d="M20 1 37 8v11c0 9-7 16-17 20C10 35 3 28 3 19V8Z" fill="#2874ed"/>
+  <path d="M20 1 3 8v11c0 9 7 16 17 20Z" fill="#3994ff"/>
+  <rect x="10" y="12.5" width="20" height="14.5" rx="2.5" stroke="#fff" stroke-width="2.3"/>
+  <path d="m11 14 9 7 9-7" stroke="#fff" stroke-linejoin="round" stroke-width="2.3"/>
+</svg>

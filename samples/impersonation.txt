@@ -1,0 +1,4 @@
+From: Project Team <team@acne.example>
+Subject: Project schedule
+
+The updated schedule is ready for review.

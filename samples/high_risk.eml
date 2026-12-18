@@ -1,0 +1,15 @@
+From: Demo Support <support@acme.example.training.test>
+Subject: Immediate action required
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="training-example"
+
+--training-example
+Content-Type: text/plain; charset=utf-8
+
+Please enter your password immediately.
+--training-example
+Content-Type: text/html; charset=utf-8
+
+<p>Please enter your password immediately.</p>
+<a href="https://training.example.net/demo">account.acme.example</a>
+--training-example--

@@ -1,0 +1,4 @@
+From: Calendar <events@example.org>
+Subject: Final notice
+
+The registration deadline is tomorrow. See https://calendar.invalid/events for details.

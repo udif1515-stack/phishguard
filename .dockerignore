@@ -1,0 +1,28 @@
+# Deny everything by default, including .venv, .git, .env*, instance/, SQLite
+# files, __pycache__, Terraform configuration/state, tests, samples, docs,
+# credentials, certificates and secrets. Admit only named runtime sources.
+**
+!requirements-runtime.txt
+!gunicorn.conf.py
+!healthcheck.py
+!app/__init__.py
+!app/api.py
+!app/database.py
+!app/models.py
+!app/repository.py
+!app/detector/__init__.py
+!app/detector/attachment_analyzer.py
+!app/detector/content_analyzer.py
+!app/detector/email_parser.py
+!app/detector/engine.py
+!app/detector/models.py
+!app/detector/scoring.py
+!app/detector/sender_analyzer.py
+!app/detector/url_analyzer.py
+!app/templates/index.html
+!app/static/scanner.css
+!app/static/scanner.js
+!app/static/history.css
+!app/static/history.js
+!app/static/phishguard.svg
+!app/static/radar.svg
