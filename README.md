@@ -28,34 +28,7 @@ Each rule contributes at most once. Risk bands: Low 0–15, Medium 16–39, High
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Client["Trusted demo client"] -->|"HTTP :80"| ALB["Application Load Balancer - spans AZ A and AZ B"]
-    subgraph VPC["VPC - two Availability Zones"]
-        subgraph Pub["Public subnets - AZ A and AZ B"]
-            ALB
-            subgraph ASG["Auto Scaling Group - desired capacity: 2"]
-                A["EC2 / Docker / Gunicorn - public subnet AZ A"]
-                B["EC2 / Docker / Gunicorn - public subnet AZ B"]
-            end
-            ALB -->|"HTTP :8000"| A
-            ALB -->|"HTTP :8000"| B
-        end
-        subgraph Priv["Private database subnets - AZ A and AZ B"]
-            DB["RDS PostgreSQL - one active Single-AZ instance"]
-        end
-        A -->|"TLS :5432"| DB
-        B -->|"TLS :5432"| DB
-    end
-    ECR["Private ECR"] --> A
-    ECR --> B
-    SSM["SSM Parameter Store / Systems Manager"] --> A
-    SSM --> B
-    A -->|"Logs / metrics"| CW["CloudWatch"]
-    B -->|"Logs / metrics"| CW
-    ALB -.->|"Metrics"| CW
-    DB -.->|"Metrics"| CW
-```
+![PhishGuard AWS architecture — request flow, network tiers and supporting services](docs/architecture.png)
 
 The Auto Scaling Group maintains two application hosts across separate AZs. Both use the same PostgreSQL database. Security groups restrict inbound access to the trusted demo IP, app traffic from the ALB and database traffic from the application hosts. No inbound SSH or NAT Gateway is configured. The database is Single-AZ to limit cost, so database availability is not redundant.
 
